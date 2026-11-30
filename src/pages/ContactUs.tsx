@@ -1,32 +1,19 @@
 import { useRef, useState, type FormEvent } from 'react';
-import { ArrowRight, ArrowUpRight, Building2, CheckCircle2, Factory, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Building2, CheckCircle2, Factory, Mail, Phone } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
 import { SectionHead } from '../components/Blocks';
 import { usePageMotion } from '../components/Motion';
-import { gsap, useGSAP, prefersReducedMotion } from '../lib/gsap';
 import { contact, forms, social } from '../data/site';
 import { img } from '../lib/img';
 
 const subjects = ['General enquiry', 'Commercial / DRI procurement', 'Media & press relations', 'Careers & HR enquiry', 'Supplier / vendor registration'];
 const field = 'mt-2 block w-full rounded-lg border border-sky-light/15 bg-deep-space-200 px-4 py-3 text-sky-light-900 outline-none transition focus:border-amber-flame';
 
-/** Map loads only when asked, so Google is not contacted until the visitor wants the map. */
 function MapCard({ eyebrow, title, address, embed, link, icon: Icon }: { eyebrow: string; title: string; address: string; embed: string; link: string; icon: typeof Building2 }) {
-  const [load, setLoad] = useState(false);
   return (
     <article data-reveal className="overflow-hidden rounded-2xl border border-sky-light/12 bg-deep-space-300">
       <div className="relative aspect-[16/10] bg-deep-space-400">
-        {load ? (
-          <iframe src={embed} title={`Map: ${title}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="absolute inset-0 h-full w-full border-0 grayscale-[30%]" />
-        ) : (
-          <button type="button" onClick={() => setLoad(true)} className="group absolute inset-0 grid place-items-center bg-[radial-gradient(circle_at_center,#023047,#011c2a)]">
-            <span aria-hidden="true" className="absolute inset-0 opacity-25 [background-image:linear-gradient(rgb(142_202_230/0.25)_1px,transparent_1px),linear-gradient(90deg,rgb(142_202_230/0.25)_1px,transparent_1px)] [background-size:32px_32px]" />
-            <span className="relative grid place-items-center gap-3">
-              <span className="pin grid h-14 w-14 place-items-center rounded-full bg-amber-flame text-deep-space-100 shadow-[0_0_0_10px_rgb(255_183_3/0.15)]"><MapPin size={24} /></span>
-              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-sky-light-800 group-hover:text-amber-flame">Load map</span>
-            </span>
-          </button>
-        )}
+        <iframe src={embed} title={`Map: ${title}`} loading="eager" referrerPolicy="no-referrer-when-downgrade" className="absolute inset-0 h-full w-full border-0 grayscale-[30%]" />
       </div>
       <div className="flex items-start gap-4 p-6">
         <Icon size={22} className="mt-1 flex-none text-amber-flame" />
@@ -46,11 +33,6 @@ export function ContactUs() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'done'>('idle');
   const [error, setError] = useState('');
   usePageMotion(page);
-
-  useGSAP(() => {
-    if (prefersReducedMotion()) return;
-    gsap.to('.pin', { y: -8, duration: 0.9, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-  }, { scope: page });
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();

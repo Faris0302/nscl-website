@@ -37,8 +37,8 @@ const groups = [
 ];
 
 const entities = [
-  { short: 'APCL', logo: img['APCL-LOGO'], logoClass: 'h-14 w-12', name: 'AlHadeed Pelletization Company Limited', url: 'https://apcl.com.pk/', image: img.pelletization, text: 'Beneficiation and pelletization projects that drive vertical integration and feed the DRI plant.' },
-  { short: 'AECL', logo: img['AECL-LOGO'], logoClass: 'h-12 w-44', name: 'AlHadeed Extraction Company Limited', url: 'https://aecl.pk/', image: img.beneficiation, text: 'Mechanized mining of high-grade iron ore in Pakistan, securing the first link of the value chain.' },
+  { short: 'APCL', logo: img['APCL-LOGO'], logoClass: 'h-16 w-16', name: 'AlHadeed Pelletization Company Limited', url: 'https://apcl.com.pk/', image: img.pelletization, text: 'Beneficiation and pelletization projects that drive vertical integration and feed the DRI plant.' },
+  { short: 'AECL', logo: img['aecl-icon'], logoClass: 'h-16 w-16', name: 'AlHadeed Extraction Company Limited', url: 'https://aecl.pk/', image: img.beneficiation, text: 'Mechanized mining of high-grade iron ore in Pakistan, securing the first link of the value chain.' },
   { short: 'QES', logo: img['QES-LOGO'], logoClass: 'h-16 w-16', name: 'Q Engineering Services', url: 'https://qes-peach.vercel.app/', image: img.fabrication, text: 'EPC services, a technology centre and a large-scale fabrication facility at Port Qasim.' },
 ];
 
